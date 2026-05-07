@@ -1,0 +1,112 @@
+<section class="container">
+    <div class="d-flex align-items-end justify-content-between mb-4">
+        <div>
+            <p class="text-uppercase text-muted small mb-1">Reports / Financial Statements</p>
+            <h1 class="h2 fw-bold mb-1">Balance Sheet</h1>
+            <p class="text-muted mb-0">As of December 31, 2023</p>
+        </div>
+
+        <div class="card border-0 bg-light">
+            <div class="card-body py-2 px-3 small text-muted">
+                <strong>{{ summary.period }}</strong> | {{ summary.currency }} | {{ summary.method }}
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-uppercase text-muted small mb-1">Total Assets</p>
+                    <h2 class="h4 mb-0">{{ summary.assets }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-uppercase text-muted small mb-1">Total Liabilities</p>
+                    <h2 class="h4 mb-0">{{ summary.liabilities }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-uppercase text-muted small mb-1">Total Equity</p>
+                    <h2 class="h4 mb-0">{{ summary.equity }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-1 shadow-sm">
+
+        <div class="row g-2">
+            <div class="col-6">
+
+                <table class="table align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Account Category</th>
+                            <th class="text-end">Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ng-container *ngFor="let group of groups">
+                            <tr class="table-secondary">
+                                <td colspan="2" class="fw-bold">{{ group.section }}</td>
+                            </tr>
+                            <tr *ngFor="let line of group.lines">
+                                <td class="ps-4">{{ line.name }}</td>
+                                <td class="text-end" [class.text-danger]="line.note === 'negative'">{{ line.value }}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">Total {{ group.section }}</td>
+                                <td class="text-end fw-semibold">{{ group.total }}</td>
+                            </tr>
+                        </ng-container>
+                        <tr class="table-dark">
+                            <td class="fw-semibold">TOTAL LIABILITIES AND EQUITY</td>
+                            <td class="text-end fw-semibold">{{ summary.assets }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-6">
+
+                <table class="table align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Account Category</th>
+                            <th class="text-end">Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <ng-container *ngFor="let group of groups">
+                            <tr class="table-secondary">
+                                <td colspan="2" class="fw-bold">{{ group.section }}</td>
+                            </tr>
+                            <tr *ngFor="let line of group.lines">
+                                <td class="ps-4">{{ line.name }}</td>
+                                <td class="text-end" [class.text-danger]="line.note === 'negative'">{{ line.value }}
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">Total {{ group.section }}</td>
+                                <td class="text-end fw-semibold">{{ group.total }}</td>
+                            </tr>
+                        </ng-container>
+                        <tr class="table-dark">
+                            <td class="fw-semibold">TOTAL LIABILITIES AND EQUITY</td>
+                            <td class="text-end fw-semibold">{{ summary.assets }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+
+    </div>
+</section>

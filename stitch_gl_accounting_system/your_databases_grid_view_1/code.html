@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Your Databases | The Precision Ledger</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed": "#d3e4fe",
+                    "surface-variant": "#d9e4ea",
+                    "on-tertiary": "#fcf7ff",
+                    "inverse-primary": "#b6d4fb",
+                    "surface-container-low": "#f0f4f7",
+                    "background": "#f7f9fb",
+                    "on-surface": "#2a3439",
+                    "on-primary-fixed": "#224161",
+                    "error": "#9f403d",
+                    "secondary": "#506076",
+                    "on-secondary-container": "#435368",
+                    "outline-variant": "#a9b4b9",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#314055",
+                    "surface-tint": "#436182",
+                    "primary-fixed": "#d1e4ff",
+                    "surface-bright": "#f7f9fb",
+                    "tertiary-container": "#e3dbfd",
+                    "primary-fixed-dim": "#b9d7fd",
+                    "on-tertiary-fixed-variant": "#5c5672",
+                    "on-primary-fixed-variant": "#405e7e",
+                    "tertiary": "#615b77",
+                    "secondary-fixed-dim": "#c5d6f0",
+                    "on-primary": "#f5f8ff",
+                    "inverse-surface": "#0b0f10",
+                    "surface-container-high": "#e1e9ee",
+                    "tertiary-dim": "#554f6b",
+                    "on-background": "#2a3439",
+                    "on-tertiary-fixed": "#3f3a54",
+                    "on-secondary": "#f7f9ff",
+                    "error-container": "#fe8983",
+                    "surface-container-highest": "#d9e4ea",
+                    "primary": "#436182",
+                    "on-error": "#fff7f6",
+                    "surface-dim": "#cfdce3",
+                    "on-error-container": "#752121",
+                    "on-surface-variant": "#566166",
+                    "surface": "#f7f9fb",
+                    "tertiary-fixed": "#e3dbfd",
+                    "primary-dim": "#365575",
+                    "on-secondary-fixed-variant": "#4d5d73",
+                    "on-primary-container": "#365474",
+                    "surface-container": "#e8eff3",
+                    "error-dim": "#4e0309",
+                    "tertiary-fixed-dim": "#d5cdee",
+                    "secondary-container": "#d3e4fe",
+                    "on-tertiary-container": "#524c68",
+                    "secondary-dim": "#44546a",
+                    "primary-container": "#d1e4ff",
+                    "outline": "#717c82",
+                    "inverse-on-surface": "#9a9d9f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "display": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Manrope', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased">
+<!-- TopNavBar -->
+<header class="fixed top-0 z-50 w-full px-8 h-16 flex justify-between items-center bg-white dark:bg-slate-900 border-b border-[#a9b4b9]/20 shadow-[0px_12px_32px_rgba(42,52,57,0.06)] font-['Manrope'] antialiased text-sm">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tight text-[#436182] dark:text-white font-['Manrope']">The Precision Ledger</span>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-[#717c82] dark:text-slate-400 hover:text-[#436182] hover:bg-[#f0f4f7] dark:hover:bg-slate-800 transition-colors duration-200 cursor-pointer active:opacity-80" href="#">Dashboard</a>
+<a class="text-[#436182] dark:text-white font-semibold border-b-2 border-[#436182] pb-1 cursor-pointer active:opacity-80" href="#">Entities</a>
+<a class="text-[#717c82] dark:text-slate-400 hover:text-[#436182] hover:bg-[#f0f4f7] dark:hover:bg-slate-800 transition-colors duration-200 cursor-pointer active:opacity-80" href="#">Ledgers</a>
+<a class="text-[#717c82] dark:text-slate-400 hover:text-[#436182] hover:bg-[#f0f4f7] dark:hover:bg-slate-800 transition-colors duration-200 cursor-pointer active:opacity-80" href="#">Reports</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined text-[#717c82] cursor-pointer p-2 hover:bg-[#f0f4f7] rounded-full transition-colors">notifications</span>
+</div>
+<span class="material-symbols-outlined text-[#717c82] cursor-pointer p-2 hover:bg-[#f0f4f7] rounded-full transition-colors">settings</span>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant/20">
+<img alt="User profile" data-alt="A professional headshot of a financial executive in a bright, modern corporate environment. The lighting is soft and even, highlighting a clean, authoritative look that matches the minimalist and structured design system. The background is a blurred office with neutral tones and blue accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzXuqa-87enmq0cFstrEC3QAsF6gvkfSQ0vO_IF6RGFuN8nUL1rO5Q-e5ytdcwKHLHjIKuJLqfTJ4bAI8gLyEGEXvFvM4CVKGZ3jQaL-WVVkdaysQyvlLAgslu_Y_UzxTgrpVJasCxIe5jSdzNwKArpq_zoA8Co5sIsY4Ggkk6FGq_sInqxHX7a0PuP-xe9OqelO_Q8QaNLJxc1mWvzlFjvahGwL12jNaNEFOs6PHhHUALyXtHbQvjtxCijpbdb30pDNtLfeNQWQSN"/>
+</div>
+</div>
+</header>
+<div class="flex pt-16 min-h-screen">
+<!-- Main Content Area -->
+<main class="flex-1 p-8 bg-surface">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+<div>
+<nav class="flex items-center gap-2 text-label-sm text-outline mb-2">
+<span>Entities</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-primary font-medium">Your Databases</span>
+</nav>
+<h1 class="text-4xl font-extrabold text-on-surface tracking-tight font-headline">Your Databases</h1>
+<p class="text-on-surface-variant mt-2 max-w-2xl">Manage and access your distributed architectural ledger systems. Each workspace represents a secure, siloed financial environment.</p>
+</div>
+<div class="flex gap-3">
+<div class="relative">
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-md text-sm w-64 focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search databases..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-2 text-outline text-xl">search</span>
+</div>
+<button class="p-2 bg-surface-container-high text-on-surface rounded-md hover:bg-surface-container-highest transition-all">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Database Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="group bg-surface-container-lowest rounded-xl shadow-[0px_12px_32px_rgba(42,52,57,0.06)] hover:shadow-[0px_20px_48px_rgba(42,52,57,0.12)] transition-all duration-300 flex flex-col overflow-hidden border border-transparent hover:border-primary/10">
+<div class="p-6 flex-1">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-primary-container/40 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">business</span>
+</div>
+<span class="px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-secondary-container text-on-secondary-container">LIABILITY</span>
+</div>
+<h3 class="text-xl font-bold text-on-surface group-hover:text-primary transition-colors font-headline">PT Kilau Lestari Hanjaya</h3>
+<div class="mt-4 flex flex-col gap-2">
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">database</span>
+<span>Db External Database • Jan 1, 2024</span>
+</div>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">group</span>
+<span>9 users active</span>
+</div>
+<div class="flex items-center gap-2 text-sm text-primary font-medium mt-1">
+<span class="material-symbols-outlined text-lg">history</span>
+<span>Backup History: 2h ago</span>
+</div>
+</div>
+</div>
+<div class="px-6 py-4 bg-surface-container-low/50 group-hover:bg-primary/5 transition-colors flex justify-end">
+<button class="px-5 py-2 bg-primary text-on-primary text-xs font-bold tracking-widest uppercase rounded hover:bg-primary-dim transition-all">Enter Workspace</button>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group bg-surface-container-lowest rounded-xl shadow-[0px_12px_32px_rgba(42,52,57,0.06)] hover:shadow-[0px_20px_48px_rgba(42,52,57,0.12)] transition-all duration-300 flex flex-col overflow-hidden border border-transparent hover:border-primary/10">
+<div class="p-6 flex-1">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-tertiary-container/40 rounded-lg flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-3xl">rocket_launch</span>
+</div>
+<span class="px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-tertiary-container text-on-tertiary-container">ASSET</span>
+</div>
+<h3 class="text-xl font-bold text-on-surface group-hover:text-primary transition-colors font-headline">TechVentures Ltd</h3>
+<div class="mt-4 flex flex-col gap-2">
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">cloud_done</span>
+<span>Cloud Managed • Mar 12, 2024</span>
+</div>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">group</span>
+<span>24 users active</span>
+</div>
+<div class="flex items-center gap-2 text-sm text-error font-medium mt-1">
+<span class="material-symbols-outlined text-lg">report</span>
+<span>No recent backup</span>
+</div>
+</div>
+</div>
+<div class="px-6 py-4 bg-surface-container-low/50 group-hover:bg-primary/5 transition-colors flex justify-end">
+<button class="px-5 py-2 bg-primary text-on-primary text-xs font-bold tracking-widest uppercase rounded hover:bg-primary-dim transition-all">Enter Workspace</button>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group bg-surface-container-lowest rounded-xl shadow-[0px_12px_32px_rgba(42,52,57,0.06)] hover:shadow-[0px_20px_48px_rgba(42,52,57,0.12)] transition-all duration-300 flex flex-col overflow-hidden border border-transparent hover:border-primary/10">
+<div class="p-6 flex-1">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-secondary-container/40 rounded-lg flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-3xl">account_balance</span>
+</div>
+<span class="px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-surface-container-high text-on-surface-variant">INTERNAL</span>
+</div>
+<h3 class="text-xl font-bold text-on-surface group-hover:text-primary transition-colors font-headline">Global Finance Hub</h3>
+<div class="mt-4 flex flex-col gap-2">
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">storage</span>
+<span>Local Cluster • Dec 15, 2023</span>
+</div>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">group</span>
+<span>5 users active</span>
+</div>
+<div class="flex items-center gap-2 text-sm text-primary font-medium mt-1">
+<span class="material-symbols-outlined text-lg">verified</span>
+<span>Backup Verified: 10m ago</span>
+</div>
+</div>
+</div>
+<div class="px-6 py-4 bg-surface-container-low/50 group-hover:bg-primary/5 transition-colors flex justify-end">
+<button class="px-5 py-2 bg-primary text-on-primary text-xs font-bold tracking-widest uppercase rounded hover:bg-primary-dim transition-all">Enter Workspace</button>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="group bg-surface-container-lowest rounded-xl shadow-[0px_12px_32px_rgba(42,52,57,0.06)] hover:shadow-[0px_20px_48px_rgba(42,52,57,0.12)] transition-all duration-300 flex flex-col overflow-hidden border border-transparent hover:border-primary/10">
+<div class="p-6 flex-1">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-primary-container/20 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">factory</span>
+</div>
+<span class="px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-secondary-container text-on-secondary-container">LIABILITY</span>
+</div>
+<h3 class="text-xl font-bold text-on-surface group-hover:text-primary transition-colors font-headline">Apex Manufacturing</h3>
+<div class="mt-4 flex flex-col gap-2">
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">database</span>
+<span>Db Internal SQL • Feb 28, 2024</span>
+</div>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">group</span>
+<span>12 users active</span>
+</div>
+<div class="flex items-center gap-2 text-sm text-primary font-medium mt-1">
+<span class="material-symbols-outlined text-lg">history</span>
+<span>Daily Backup: Success</span>
+</div>
+</div>
+</div>
+<div class="px-6 py-4 bg-surface-container-low/50 group-hover:bg-primary/5 transition-colors flex justify-end">
+<button class="px-5 py-2 bg-primary text-on-primary text-xs font-bold tracking-widest uppercase rounded hover:bg-primary-dim transition-all">Enter Workspace</button>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="group bg-surface-container-lowest rounded-xl shadow-[0px_12px_32px_rgba(42,52,57,0.06)] hover:shadow-[0px_20px_48px_rgba(42,52,57,0.12)] transition-all duration-300 flex flex-col overflow-hidden border border-transparent hover:border-primary/10">
+<div class="p-6 flex-1">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-tertiary-container/30 rounded-lg flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-3xl">real_estate_agent</span>
+</div>
+<span class="px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-tertiary-container text-on-tertiary-container">ASSET</span>
+</div>
+<h3 class="text-xl font-bold text-on-surface group-hover:text-primary transition-colors font-headline">Zenith Realty Group</h3>
+<div class="mt-4 flex flex-col gap-2">
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">cloud</span>
+<span>Hybrid Ledger • Jan 10, 2024</span>
+</div>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">group</span>
+<span>3 users active</span>
+</div>
+<div class="flex items-center gap-2 text-sm text-primary font-medium mt-1">
+<span class="material-symbols-outlined text-lg">sync</span>
+<span>Mirroring Active</span>
+</div>
+</div>
+</div>
+<div class="px-6 py-4 bg-surface-container-low/50 group-hover:bg-primary/5 transition-colors flex justify-end">
+<button class="px-5 py-2 bg-primary text-on-primary text-xs font-bold tracking-widest uppercase rounded hover:bg-primary-dim transition-all">Enter Workspace</button>
+</div>
+</div>
+<!-- Card 6 -->
+<div class="group bg-surface-container-lowest rounded-xl shadow-[0px_12px_32px_rgba(42,52,57,0.06)] hover:shadow-[0px_20px_48px_rgba(42,52,57,0.12)] transition-all duration-300 flex flex-col overflow-hidden border border-transparent hover:border-primary/10">
+<div class="p-6 flex-1">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 bg-surface-container-high rounded-lg flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-3xl">foundation</span>
+</div>
+<span class="px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-surface-container-high text-on-surface-variant">ARCHIVED</span>
+</div>
+<h3 class="text-xl font-bold text-on-surface group-hover:text-primary transition-colors font-headline">Legacy Systems Inc</h3>
+<div class="mt-4 flex flex-col gap-2">
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">archive</span>
+<span>Cold Storage • Oct 1, 2022</span>
+</div>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">group</span>
+<span>Read-only access</span>
+</div>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant font-medium mt-1">
+<span class="material-symbols-outlined text-lg">lock</span>
+<span>Immutable Archive</span>
+</div>
+</div>
+</div>
+<div class="px-6 py-4 bg-surface-container-low/50 group-hover:bg-primary/5 transition-colors flex justify-end">
+<button class="px-5 py-2 bg-surface-container-highest text-on-surface-variant text-xs font-bold tracking-widest uppercase rounded cursor-not-allowed">View Archive</button>
+</div>
+</div>
+</div>
+<!-- Footer Stats / Subtle Callout -->
+<div class="mt-16 p-8 rounded-2xl bg-primary text-on-primary flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
+<div class="z-10">
+<h2 class="text-2xl font-bold font-headline">Precision Performance</h2>
+<p class="text-on-primary/80 mt-1">Your distributed database network is currently operating at 99.98% uptime.</p>
+</div>
+<div class="flex gap-8 z-10">
+<div class="text-center">
+<span class="block text-3xl font-extrabold font-headline">14.2 TB</span>
+<span class="text-[10px] uppercase tracking-tighter opacity-70">Total Data Managed</span>
+</div>
+<div class="text-center">
+<span class="block text-3xl font-extrabold font-headline">1.2ms</span>
+<span class="text-[10px] uppercase tracking-tighter opacity-70">Avg Query Speed</span>
+</div>
+</div>
+<!-- Subtle background decoration -->
+<div class="absolute -right-10 -bottom-10 w-64 h-64 bg-white/5 rounded-full blur-3xl"></div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
