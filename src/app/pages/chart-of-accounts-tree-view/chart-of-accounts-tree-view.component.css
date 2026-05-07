@@ -1,0 +1,110 @@
+.coa-page {
+  background: #f7f9fc;
+}
+
+.coa-add-btn {
+  min-width: 265px;
+  border-radius: 0.45rem;
+  background-color: #3f6187;
+  border-color: #3f6187;
+  box-shadow: 0 6px 14px rgba(63, 97, 135, 0.2);
+}
+
+.coa-add-btn:hover {
+  background-color: #345372;
+  border-color: #345372;
+}
+
+.coa-table-card {
+  border-radius: 0.7rem;
+  overflow: hidden;
+}
+
+.coa-table thead th {
+  background: #f3f6fa;
+  color: #2f3f56;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding-top: 1.35rem;
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid #e7edf3;
+}
+
+.coa-table tbody td {
+  padding-top: 1.3rem;
+  padding-bottom: 1.3rem;
+  border-color: #eef2f6;
+  font-size: 1.05rem;
+}
+
+.coa-parent-row {
+  background: #f8fafc;
+}
+
+.code-cell {
+  font-weight: 700;
+  color: #3f6187;
+  letter-spacing: 0.02em;
+}
+
+.code-text {
+  margin-left: 0.5rem;
+}
+
+.row-marker {
+  display: inline-flex;
+  align-items: center;
+  width: 1.4rem;
+  color: #536e8d;
+}
+
+.icon-expand {
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.icon-subdirectory {
+  font-size: 1rem;
+  color: #b0bec5;
+}
+
+.coa-badge {
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 0.38rem 0.85rem;
+}
+
+.badge-asset {
+  background: #dedaf6;
+  color: #5a5672;
+}
+
+.badge-liability {
+  background: #d5e2f7;
+  color: #4e6280;
+}
+
+.badge-equity {
+  background: #dfe7ea;
+  color: #5f7077;
+}
+
+.balance-cell {
+  color: #2f3f56;
+}
+
+.coa-edit-btn {
+  border: 1px solid #e8edf3;
+  color: #7891ac;
+  background: #f9fbfd;
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+.coa-edit-btn:hover {
+  border-color: #cad7e5;
+  color: #45688e;
+  background: #f2f7fc;
+}

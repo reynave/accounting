@@ -1,0 +1,46 @@
+<section class="container">
+  <div class="d-flex justify-content-between align-items-end mb-4">
+    <div>
+      <p class="text-uppercase text-muted small mb-1">Ledger</p>
+      <h1 class="h2 fw-bold mb-1">General Ledger</h1>
+      <p class="text-muted mb-0">Track debit and credit movement per account.</p>
+    </div>
+    <button type="button" class="btn btn-primary d-flex align-items-center gap-2" (click)="addJournal()">
+      <span class="material-symbols-outlined" style="font-size: 1.1rem;">add_circle</span>
+      New Journal
+    </button>
+  </div>
+
+  <div class="card border-1 shadow-sm">
+    <div class="card-body p-0">
+      <table class="table align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Date</th>
+             <th>Journal ID</th>
+            
+            <th>Note / Reference</th> 
+            <th class="text-end">Amount</th> 
+             <th class="text-center">Bank Sync</th>
+            <th class="text-center">Status</th>
+            
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let entry of entries" (click)="openEntry(entry.ref)" style="cursor: pointer;" class="entry-row">
+            <td>{{ entry.date }}</td>
+            <td>CD123</td>
+            <td>{{ entry.ref }}</td>
+            <td class="text-end">1.234.423,-</td>
+            <td class="text-center"><span class="material-symbols-outlined">check_box</span></td>
+            <td class="text-center">
+              <span class="badge text-bg-success" >
+               Posted
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

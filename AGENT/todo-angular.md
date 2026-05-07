@@ -39,6 +39,17 @@
 - [x] Sidebar/navigation reusable untuk area aplikasi.
 - [x] Utility styles untuk cards, table sections, badges/chips, dan action buttons.
 
+## Stitch Pages Implementation
+- [x] Implement `login_screen` (mapped to `/login`).
+- [x] Implement `your_databases_grid_view_1` (mapped to `/databases`).
+- [x] Implement `balance_sheet_two_column` (mapped to `/app/:databaseId/balance-sheet`).
+- [x] Implement `general_ledger` (mapped to `/app/:databaseId/general-ledger`).
+- [x] Implement `journal_entry` (mapped to `/app/:databaseId/journal-entry`).
+- [x] Implement `chart_of_accounts_tree_view` (mapped to `/app/:databaseId/chart-of-accounts-tree-view`).
+- [x] Implement `cash_flow` (mapped to `/app/:databaseId/cash-flow`).
+- [x] Implement `profit_and_loss_report` (mapped to `/app/:databaseId/profit-and-loss-report`).
+- [x] Ensure all workspace pages use dynamic `:databaseId` in URL.
+
 ## Data & State (Mock Only)
 - [x] Siapkan mock data folder/structure untuk auth, databases, dan balance sheet.
 - [x] Simulasikan session login via localStorage.

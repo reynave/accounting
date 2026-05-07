@@ -17,8 +17,8 @@ export class BalanceSheetComponent {
   databaseName?: string | null = null;
 
   constructor(private readonly route: ActivatedRoute, private readonly router: Router) {
-    // Read route param (works on initial load and navigation)
-    this.route.paramMap.subscribe((params) => {
+    // Read parent route param because routing now uses /app/:databaseId/balance-sheet
+    this.route.parent?.paramMap.subscribe((params) => {
       this.databaseId = params.get('databaseId');
     });
 

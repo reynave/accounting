@@ -48,6 +48,7 @@ this.http.post<any>(`${this.baseUrl}/auth/login`, payload)
 ```
 
 8. untuk input Form gunakan **Template Drive Form**, bukan Reactive Form.   
-9. Untuk halaman web, gunakan **Tailwind CSS**.
+9. Untuk halaman web, gunakan **[getbootstrap.com](https://getbootstrap.com/)**.
 10. **Signal** hanya dipakai untuk state lokal di dalam komponen, jangan untuk variable global atau variable yang diakses oleh banyak komponen, atau yang banyak merubah tampilan html. Contoh : Tab History.
 11. untuk variable global atau variable yang diakses oleh banyak komponen, gunakan **Service**.
+12. untuk date pakai datePicker dari https://ng-bootstrap.github.io/releases/17.x/#/components/datepicker/api

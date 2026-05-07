@@ -1,0 +1,42 @@
+<section class="container">
+  <div class="d-flex justify-content-between align-items-end mb-4">
+    <div>
+      <p class="text-uppercase text-muted small mb-1">Reports / Financial Statements</p>
+      <h1 class="h2 fw-bold mb-1">Cash Flow Statement</h1>
+      <p class="text-muted mb-0">Direct mock preview for current period.</p>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-0">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Section</th>
+            <th>Description</th>
+            <th class="text-end">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngFor="let section of sections">
+            <tr class="table-secondary">
+              <td class="fw-semibold">{{ section.title }}</td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr *ngFor="let row of section.rows">
+              <td></td>
+              <td>{{ row.label }}</td>
+              <td class="text-end">{{ row.amount }}</td>
+            </tr>
+            <tr>
+              <td></td>
+              <td class="fw-semibold">Total {{ section.title }}</td>
+              <td class="text-end fw-semibold">{{ section.total }}</td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

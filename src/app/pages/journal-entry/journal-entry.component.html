@@ -1,0 +1,170 @@
+<div class="container-fluid px-4">
+
+  <!-- Header -->
+  <div class="d-flex align-items-center gap-3 mb-4">
+    <span class="material-symbols-outlined text-primary" style="font-size: 2rem;">edit_note</span>
+    <div>
+      <h1 class="h4 fw-bold mb-0">Journal Entry</h1>
+      <p class="text-muted small mb-0">Manual Transaction Recording</p>
+    </div>
+  </div>
+
+  <!-- Top Form Card -->
+  <div class="card border-0 shadow-sm mb-3">
+    <div class="card-body">
+      <div class="row g-3 mb-3">
+        <div class="col-4">
+          <label class="form-label text-uppercase small fw-semibold text-muted">Transaction Date</label>
+          <div class="input-group">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="YYYY-MM-DD"
+              name="transactionDate"
+              [(ngModel)]="transactionDate"
+              ngbDatepicker
+              #d="ngbDatepicker"
+              [autoClose]="true"
+              readonly
+            />
+            <button class="btn btn-outline-secondary" type="button" (click)="d.toggle()">
+              <span class="material-symbols-outlined" style="font-size: 1.1rem; vertical-align: middle;">calendar_month</span>
+            </button>
+          </div>
+        </div>
+        <div class="col-4">
+          <label class="form-label text-uppercase small fw-semibold text-muted">Reference Number</label>
+          <input type="text" class="form-control" [(ngModel)]="referenceNumber" name="referenceNumber" />
+        </div>
+        <div class="col-4">
+          <label class="form-label text-uppercase small fw-semibold text-muted">Journal Category</label>
+          <select class="form-select" [(ngModel)]="journalCategory" name="journalCategory">
+            <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+          </select>
+        </div>
+      </div>
+ 
+      <div>
+        <label class="form-label text-uppercase small fw-semibold text-muted">Entry Description (Global)</label>
+        <textarea class="form-control" rows="2" [(ngModel)]="entryDescription" name="entryDescription"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- Line Items Card -->
+  <div class="card border-0 shadow-sm mb-3">
+    <div class="card-body p-0">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr class="text-uppercase small text-muted">
+            <th>Branches</th>
+            <th class="ps-4" style="width: 32%;">Account</th>
+            <th style="width: 32%;">Description</th>
+            <th class="text-end" style="width: 15%;">Debit</th>
+            <th class="text-end" style="width: 15%;">Credit</th>
+            <th style="width: 6%;"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of lineItems; let i = index">
+            <td> 
+          <select class="form-control" [(ngModel)]="selectedBranch" name="selectedBranch">
+            <option>Select</option>
+            <option *ngFor="let branch of branches" [value]="branch">{{ branch }}</option>
+          </select>
+            </td>
+            <td class="ps-4">
+              <div class="d-flex align-items-center gap-2">
+                <span class="rounded-circle bg-primary" style="width: 8px; height: 8px; flex-shrink: 0;"></span>
+                <input type="text" class="form-control form-control-sm border-0 bg-transparent px-0"
+                  [(ngModel)]="item.account" [name]="'account_' + i" placeholder="Account..." />
+              </div>
+            </td>
+
+            <td>
+              <input type="text" class="form-control form-control-sm border-0 bg-transparent px-0"
+                [(ngModel)]="item.description" [name]="'desc_' + i" placeholder="Description..." />
+            </td>
+            <td class="text-end">
+              <input type="number" class="form-control form-control-sm border-0 bg-transparent text-end px-0"
+                [(ngModel)]="item.debit" [name]="'debit_' + i" min="0" />
+            </td>
+            <td class="text-end">
+              <input type="number" class="form-control form-control-sm border-0 bg-transparent text-end px-0"
+                [(ngModel)]="item.credit" [name]="'credit_' + i" min="0" />
+            </td>
+            <td class="text-center">
+              <button type="button" class="btn btn-link btn-sm text-danger p-0" (click)="removeLine(i)"
+                aria-label="Remove line">
+                <span class="material-symbols-outlined" style="font-size: 1.1rem;">close</span>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="px-4 py-3 border-top">
+        <button type="button" class="btn btn-link btn-sm text-primary fw-semibold ps-0" (click)="addLine()">
+          <span class="material-symbols-outlined align-middle" style="font-size: 1rem;">add</span>
+          ADD NEW LINE ITEM
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary + Footer -->
+  <div class="d-flex justify-content-between align-items-start gap-3">
+
+    <!-- Supporting Docs -->
+    <div class="d-flex align-items-center gap-2 text-muted small pt-2">
+      <span class="material-symbols-outlined" style="font-size: 1.1rem;">comment</span>
+      <span>Supporting Documents (2)</span>
+      <a href="#" class="text-primary fw-semibold">View Files</a>
+    </div>
+
+    <!-- Summary Box -->
+    <div class="card border-0 bg-light" style="min-width: 340px;">
+      <div class="card-body py-3 px-4">
+        <div class="d-flex justify-content-between mb-2">
+          <span class="text-muted">Total Debits</span>
+          <span class="fw-semibold">${{ formatCurrency(totalDebits) }}</span>
+        </div>
+        <div class="d-flex justify-content-between mb-3">
+          <span class="text-muted">Total Credits</span>
+          <span class="fw-semibold">${{ formatCurrency(totalCredits) }}</span>
+        </div>
+        <div *ngIf="!isBalanced" class="d-flex justify-content-between align-items-center px-3 py-2 rounded"
+          style="background: #fff3f3;">
+          <div class="d-flex align-items-center gap-2 text-danger small fw-bold">
+            <span class="material-symbols-outlined" style="font-size: 1rem;">error</span>
+            UNBALANCED ENTRY
+          </div>
+          <div class="text-end">
+            <div class="text-muted" style="font-size: 0.7rem;">DIFFERENCE</div>
+            <div class="fw-bold text-danger">${{ formatCurrency(difference) }}</div>
+          </div>
+        </div>
+        <div *ngIf="isBalanced" class="d-flex align-items-center gap-2 text-success small fw-bold px-1">
+          <span class="material-symbols-outlined" style="font-size: 1rem;">check_circle</span>
+          BALANCED
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Footer -->
+  <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
+    <button type="button" class="btn btn-link text-secondary d-flex align-items-center gap-1 ps-0" (click)="cancelEntry()">
+      <span class="material-symbols-outlined" style="font-size: 1rem;">arrow_back</span>
+      Cancel Entry
+    </button>
+    <div class="d-flex gap-2">
+      <button type="button" class="btn btn-outline-secondary px-4" (click)="saveAsDraft()">Save as Draft</button>
+      <button type="button" class="btn btn-primary px-4 d-flex align-items-center gap-2" (click)="postTransaction()">
+        Post Transaction
+        <span class="material-symbols-outlined" style="font-size: 1rem;">arrow_forward</span>
+      </button>
+    </div>
+  </div>
+
+</div>

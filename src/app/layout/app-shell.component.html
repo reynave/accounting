@@ -10,8 +10,11 @@
 
                 <h5 class="text-uppercase mb-3">General Ledger</h5>
                 <div class="nav nav-pills flex-column gap-2">
-                    <a routerLink="/app/{{ databaseId }}/balance-sheet" routerLinkActive="active" class="nav-link">Balance Sheet</a>
-                
+                    <a [routerLink]="['/app', databaseId, 'balance-sheet']" class="nav-link" [class.active]="isNavActive('balance-sheet')">Balance Sheet</a>
+                    <a [routerLink]="['/app', databaseId, 'general-ledger']" class="nav-link" [class.active]="isNavActive('general-ledger')">General Ledger</a>
+                    <a [routerLink]="['/app', databaseId, 'chart-of-accounts-tree-view']" class="nav-link" [class.active]="isNavActive('chart-of-accounts-tree-view')">Chart Of Accounts</a>
+                    <a [routerLink]="['/app', databaseId, 'cash-flow']" class="nav-link" [class.active]="isNavActive('cash-flow')">Cash Flow</a>
+                    <a [routerLink]="['/app', databaseId, 'profit-and-loss-report']" class="nav-link" [class.active]="isNavActive('profit-and-loss-report')">Profit & Loss</a>
                 </div>
 
                 <button type="button" class="btn btn-sm btn-outline-dark" (click)="logout()">Log Out</button>

@@ -1,0 +1,65 @@
+<section class="container-fluid px-4 py-4 coa-page">
+  <div class="d-flex justify-content-between align-items-end mb-4">
+    <div>
+      <nav class="small mb-1 text-secondary-emphasis">
+        <span class="text-secondary">Workspace</span>
+        <span class="mx-1">/</span>
+        <span class="fw-semibold">Chart of Accounts</span>
+      </nav>
+      <h1 class="display-6 fw-bold mb-1">Chart of Accounts</h1>
+      <p class="text-secondary mb-0">Organize and manage your organizational financial structure.</p>
+    </div>
+
+    <button type="button" class="btn btn-primary px-4 py-3 fw-semibold coa-add-btn d-flex align-items-center gap-2">
+      <span class="material-symbols-outlined" style="font-size: 1.2rem;">add_circle</span>
+      Add New Account
+    </button>
+  </div>
+
+  <div class="card border-0 shadow-sm coa-table-card">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0 coa-table">
+        <thead>
+          <tr>
+            <th class="ps-4">Code</th>
+            <th>Account Name</th>
+            <th>Account Type</th>
+            <th class="text-end">Balance</th>
+            <th class="text-end pe-4">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of rows" [class.coa-parent-row]="row.level === 0">
+            <td class="ps-4 code-cell">
+              <span class="row-marker d-inline-flex align-items-center" [class.ms-4]="row.level === 1">
+                <ng-container *ngIf="row.level === 0">
+                  <span class="material-symbols-outlined icon-expand">
+                    {{ row.expanded ? 'keyboard_arrow_down' : 'keyboard_arrow_right' }}
+                  </span>
+                </ng-container>
+                <ng-container *ngIf="row.level === 1">
+                  <span class="material-symbols-outlined icon-subdirectory">subdirectory_arrow_right</span>
+                </ng-container>
+              </span>
+              <span class="code-text">{{ row.code }}</span>
+            </td>
+            <td class="fw-semibold" [class.fw-bold]="row.level === 0">{{ row.accountName }}</td>
+            <td>
+              <span class="coa-badge" [class]="'coa-badge ' + getTypeClass(row.accountType)">
+                {{ row.accountType }}
+              </span>
+            </td>
+            <td class="text-end fw-semibold balance-cell">{{ row.balance }}</td>
+            <td class="text-end pe-4">
+              <button type="button" class="btn btn-light btn-sm coa-edit-btn" aria-label="Edit account">
+                <span class="material-symbols-outlined" style="font-size: 1.15rem;">edit</span>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    
+  </div>
+</section>
